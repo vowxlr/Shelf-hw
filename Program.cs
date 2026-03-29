@@ -15,6 +15,9 @@ namespace _250326_hw
             string FileNamemovedJournal = "moved.log";
             string FileNamefailedJournal = "failed.log";
 
+            string FileNameshelf_ASaveHelper = "Shelf_A.log";
+            string FileNameshelf_BSaveHelper = "Shelf_B.log";
+
             Journal<PlacedEvent> placedJournal = new Journal<PlacedEvent>();
             Journal<TakenEvent> takenJournal = new Journal<TakenEvent>();
             Journal<MovedEvent> movedJournal = new Journal<MovedEvent>();
@@ -25,10 +28,20 @@ namespace _250326_hw
             Shelf Shelf_A = new Shelf("A", shelf_A);
             Shelf Shelf_B = new Shelf("B", shelf_B);
 
+            string[] shelf_AForSave = new string[5];
+            string[] shelf_BForSave = new string[5];
+            ShelfSaveHelper shelf_ASaveHelper = new ShelfSaveHelper(Shelf_A.ShelfName, shelf_AForSave);
+            ShelfSaveHelper shelf_BSaveHelper = new ShelfSaveHelper(Shelf_B.ShelfName, shelf_BForSave);
+
             placedJournal.Load(PlacedEvent.FromLogLine(FileNameplacedJournal));
             takenJournal.Load(TakenEvent.FromLogLine(FileNametakenJournal));
             movedJournal.Load(MovedEvent.FromLogLine(FileNamemovedJournal));
             failedJournal.Load(FailedAttemptEvent.FromLogLine(FileNamefailedJournal));
+
+            shelf_ASaveHelper.LoadProgressFromFile(FileNameshelf_ASaveHelper);
+            Shelf_A.LoadProgress(shelf_ASaveHelper.Journal);
+            shelf_BSaveHelper.LoadProgressFromFile(FileNameshelf_BSaveHelper);
+            Shelf_B.LoadProgress(shelf_BSaveHelper.Journal);
 
             bool flag = true;
             while (flag)
@@ -189,6 +202,10 @@ namespace _250326_hw
                             takenJournal.SaveToFile(FileNametakenJournal);
                             movedJournal.SaveToFile(FileNamemovedJournal);
                             failedJournal.SaveToFile(FileNamefailedJournal);
+
+                            shelf_ASaveHelper.SaveToFile(FileNameshelf_ASaveHelper, Shelf_A.ListShelf);
+                            shelf_BSaveHelper.SaveToFile(FileNameshelf_BSaveHelper, Shelf_B.ListShelf);
+
                             flag = false;
                             break;
                         }

@@ -21,6 +21,13 @@ namespace _250326_hw
             this.shelf = shelf;
 
         }
+        public void LoadProgress(string[] log)
+        {
+            for (int i = 0; i < log.Length; i++)
+            {
+                shelf[i] = log[i];
+            }
+        }
         public string Show()
         {
             return $"[{shelf[0]}]    [{shelf[1]}]    [{shelf[2]}]    [{shelf[3]}]    [{shelf[4]}]";
